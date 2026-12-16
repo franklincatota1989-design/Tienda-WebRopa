@@ -1,22 +1,23 @@
-/* ===== Kuyay Moda · estilos globales ===== */
+/* ===== Jeymi Store · estilos globales ===== */
 :root {
-  --fondo: #fbf7f2;
+  --fondo: #fdf6f7;          /* rosa muy claro, casi blanco */
   --superficie: #ffffff;
-  --tinta: #2b2320;
-  --tinta-suave: #5e534d;
-  --borde: #e6dcd0;
-  --acento: #8f3b1d;        /* terracota: contraste AA sobre blanco y crema */
-  --acento-hover: #74301a;
-  --acento-suave: #f6e6dc;
-  --oliva: #4e5d2f;
+  --tinta: #3a1f2b;          /* ciruela oscuro, como la letra "Jeymi" */
+  --tinta-suave: #6b5560;
+  --borde: #ecd9e0;
+  --acento: #9e3d66;         /* rosa frambuesa: botones y enlaces */
+  --acento-hover: #82304f;
+  --acento-suave: #f9e6ee;
+  --oro: #b8875a;            /* dorado rosado del marco del logo (solo adornos) */
+  --oliva: #7a5a3a;
   --exito: #2f6b3a;
   --exito-fondo: #e6f2e7;
   --error: #a3271f;
   --error-fondo: #fbe9e7;
   --aviso-fondo: #fff4d6;
-  --radio: 12px;
-  --sombra: 0 1px 2px rgb(43 35 32 / 6%), 0 4px 16px rgb(43 35 32 / 6%);
-  --fuente-titulo: 'Fraunces', Georgia, serif;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgb(58 31 43 / 6%), 0 6px 20px rgb(158 61 102 / 8%);
+  --fuente-titulo: 'Cormorant Garamond', Georgia, serif;
   --fuente: 'Work Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -98,7 +99,7 @@ input, select, textarea {
   min-height: 44px;
   padding: .55rem .75rem;
   background: var(--superficie);
-  border: 1px solid #cbbcad;
+  border: 1px solid #dcc3cd;
   border-radius: 10px;
 }
 textarea { min-height: 90px; resize: vertical; }
@@ -140,9 +141,12 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .tabla-envoltura { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid var(--borde); vertical-align: middle; }
-th { background: #f5eee6; font-weight: 600; white-space: nowrap; }
+th { background: #f6e9ee; font-weight: 600; white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+h1, h2, h3 { font-weight: 700; letter-spacing: .01em; }
+h1 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem); }

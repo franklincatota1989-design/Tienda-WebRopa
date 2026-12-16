@@ -43,7 +43,7 @@ export class ProductoDetalle {
           this.producto.set(p);
           this.talla.set(p.tallas.split(',')[0].trim());
           this.cantidad.set(1);
-          this.titulo.setTitle(`Kuyay Moda · ${p.nombre}`);
+          this.titulo.setTitle(`Jeymi Store · ${p.nombre}`);
         },
         error: err => this.error.set(mensajeError(err)),
       });

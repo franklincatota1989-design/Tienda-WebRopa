@@ -2,8 +2,8 @@
   margin: -1.5rem 0 2rem;
   padding: 3rem 0 2.5rem;
   background:
-    linear-gradient(120deg, rgb(143 59 29 / 92%), rgb(78 93 47 / 88%)),
-    repeating-linear-gradient(45deg, #fff2 0 12px, transparent 12px 24px);
+    radial-gradient(circle at 85% 20%, rgb(255 255 255 / 25%), transparent 45%),
+    linear-gradient(120deg, #9e3d66 0%, #b85a80 55%, #b8875a 100%);
   color: #fff;
 }
 .portada h1 { color: #fff; max-width: 18ch; }

@@ -8,16 +8,16 @@ import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 
 export const routes: Routes = [
   // Tienda para el cliente
-  { path: '', component: Catalogo, title: 'Kuyay Moda · Catálogo' },
-  { path: 'producto/:id', component: ProductoDetalle, title: 'Kuyay Moda · Producto' },
-  { path: 'carrito', component: Carrito, title: 'Kuyay Moda · Carrito' },
-  { path: 'checkout', component: Checkout, title: 'Kuyay Moda · Finalizar compra' },
+  { path: '', component: Catalogo, title: 'Jeymi Store · Catálogo' },
+  { path: 'producto/:id', component: ProductoDetalle, title: 'Jeymi Store · Producto' },
+  { path: 'carrito', component: Carrito, title: 'Jeymi Store · Carrito' },
+  { path: 'checkout', component: Checkout, title: 'Jeymi Store · Finalizar compra' },
 
   // Panel de administración (se carga solo cuando se necesita: lazy loading)
   {
     path: 'admin/login',
     loadComponent: () => import('./pages/admin/login/login').then(m => m.Login),
-    title: 'Kuyay Moda · Ingreso administrador',
+    title: 'Jeymi Store · Ingreso administrador',
   },
   {
     path: 'admin',
@@ -43,5 +43,5 @@ export const routes: Routes = [
     ],
   },
 
-  { path: '**', component: NoEncontrado, title: 'Kuyay Moda · Página no encontrada' },
+  { path: '**', component: NoEncontrado, title: 'Jeymi Store · Página no encontrada' },
 ];

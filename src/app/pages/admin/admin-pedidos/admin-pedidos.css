@@ -6,7 +6,7 @@ small { color: var(--tinta-suave); }
 .estado[data-estado="pendiente"] { background: var(--aviso-fondo); }
 .estado[data-estado="enviado"] { background: #e5eefc; }
 .estado[data-estado="entregado"] { background: var(--exito-fondo); }
-.seleccionada td { background: #fdf8f3; }
-.fila-detalle > td { background: #fdf8f3; }
+.seleccionada td { background: #fdf4f6; }
+.fila-detalle > td { background: #fdf4f6; }
 .detalle { background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
-.detalle th { background: #f5eee6; }
+.detalle th { background: #f6e9ee; }

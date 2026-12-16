@@ -1,6 +1,6 @@
 .migas { font-size: .9rem; color: var(--tinta-suave); margin-bottom: 1rem; }
 .detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-.foto { overflow: hidden; background: #f3ebe2; }
+.foto { overflow: hidden; background: #f8eef1; }
 .foto img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .grande { font-size: 1.6rem; margin: 0 0 .75rem; }
 .stock { color: var(--tinta-suave); }
@@ -9,7 +9,7 @@
 .opcion-talla {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 48px; min-height: 44px; padding: 0 .75rem;
-  border: 1px solid #cbbcad; border-radius: 10px; cursor: pointer; font-weight: 600; background: #fff;
+  border: 1px solid #dcc3cd; border-radius: 10px; cursor: pointer; font-weight: 600; background: #fff;
 }
 .opcion-talla input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .opcion-talla.elegida { background: var(--tinta); color: #fff; border-color: var(--tinta); }

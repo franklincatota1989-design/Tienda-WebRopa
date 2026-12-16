@@ -2,7 +2,7 @@
 .disposicion { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
 .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
 .linea { display: grid; grid-template-columns: 96px 1fr auto; gap: 1rem; padding: .75rem; align-items: center; }
-.linea img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; background: #f3ebe2; }
+.linea img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; background: #f8eef1; }
 .linea h2 { font-size: 1.05rem; margin: 0; }
 .linea h2 a { color: var(--tinta); }
 .linea p { margin: .15rem 0 .5rem; color: var(--tinta-suave); }

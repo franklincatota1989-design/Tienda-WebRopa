@@ -10,6 +10,9 @@
   font-family: var(--fuente-titulo); font-size: 1.35rem; font-weight: 700;
   color: var(--tinta); text-decoration: none;
 }
+
+.logo { border-radius: 50%; object-fit: cover; }
+
 .marca em { font-style: normal; color: var(--acento); }
 nav ul { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 nav a {
