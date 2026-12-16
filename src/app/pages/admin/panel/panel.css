@@ -1,0 +1,10 @@
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.cabecera h1 { margin: 0; }
+.saludo { margin: 0; color: var(--tinta-suave); }
+.pestanas { display: flex; gap: .25rem; border-bottom: 1px solid var(--borde); margin: 1.25rem 0 1.5rem; overflow-x: auto; }
+.pestanas a {
+  padding: .7rem 1rem; color: var(--tinta-suave); text-decoration: none; font-weight: 600;
+  border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap;
+}
+.pestanas a:hover { color: var(--tinta); }
+.pestanas a.activa { color: var(--acento); border-bottom-color: var(--acento); }

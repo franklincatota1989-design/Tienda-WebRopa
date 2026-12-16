@@ -1,0 +1,5 @@
+.pie { background: var(--tinta); color: #eee3d8; padding-top: 2rem; font-size: .95rem; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 2rem; }
+.pie p { margin: 0 0 .5rem; }
+.marca { font-family: var(--fuente-titulo); font-size: 1.25rem; color: #fff; }
+.pie .legal { border-top: 1px solid #4a3f3a; margin: 1.25rem auto 0; padding-block: 1rem; font-size: .85rem; color: #c9bcb0; }

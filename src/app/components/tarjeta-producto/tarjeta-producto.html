@@ -1,0 +1,18 @@
+<article class="tarjeta producto">
+  <a [routerLink]="['/producto', producto().id]" class="imagen" tabindex="-1" aria-hidden="true">
+    <img [src]="producto().imagen_url || 'sin-imagen.svg'" (error)="sinImagen($event)" alt="" loading="lazy" width="400" height="400">
+    @if (producto().stock === 0) {
+      <span class="agotado">Agotado</span>
+    }
+  </a>
+  <div class="info">
+    <span class="etiqueta">{{ producto().categoria }}</span>
+    <h3><a [routerLink]="['/producto', producto().id]">{{ producto().nombre }}</a></h3>
+    <p class="precio">{{ producto().precio | currency: 'USD' }}</p>
+    <button type="button" class="btn btn-primario btn-pequeno"
+            (click)="agregar()" [disabled]="producto().stock === 0"
+            [attr.aria-label]="'Agregar ' + producto().nombre + ' al carrito'">
+      {{ producto().stock === 0 ? 'Sin stock' : (agregado() ? '¡Agregado!' : 'Agregar al carrito') }}
+    </button>
+  </div>
+</article>

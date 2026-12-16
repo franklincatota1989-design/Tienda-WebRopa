@@ -1,0 +1,45 @@
+<h2>Categorías</h2>
+
+<p class="sr-only" aria-live="polite">{{ mensaje() }}</p>
+@if (mensaje()) { <p class="alerta alerta-exito">{{ mensaje() }}</p> }
+@if (error()) { <p class="alerta alerta-error" role="alert">{{ error() }}</p> }
+
+<form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <div class="campo">
+    <label for="nombre-categoria">{{ editando() ? 'Editar categoría' : 'Nueva categoría' }}</label>
+    <input id="nombre-categoria" formControlName="nombre" placeholder="Ej. Calzado"
+           [attr.aria-invalid]="nombre.invalid && nombre.touched">
+    @if (nombre.invalid && nombre.touched) {
+      <p class="error-campo">El nombre debe tener entre 3 y 60 caracteres.</p>
+    }
+  </div>
+  <div class="acciones">
+    <button type="submit" class="btn btn-primario">{{ editando() ? 'Guardar cambios' : 'Crear categoría' }}</button>
+    @if (editando()) {
+      <button type="button" class="btn btn-texto" (click)="cancelar()">Cancelar</button>
+    }
+  </div>
+</form>
+
+<div class="tabla-envoltura">
+  <table>
+    <caption class="sr-only">Categorías activas</caption>
+    <thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Acciones</th></tr></thead>
+    <tbody>
+      @for (c of categorias(); track c.id) {
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.nombre }}</td>
+          <td class="botones">
+            <button type="button" class="btn btn-secundario btn-pequeno" (click)="editar(c)"
+                    [attr.aria-label]="'Editar ' + c.nombre">Editar</button>
+            <button type="button" class="btn btn-peligro btn-pequeno" (click)="eliminar(c)"
+                    [attr.aria-label]="'Eliminar ' + c.nombre">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3">No hay categorías.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

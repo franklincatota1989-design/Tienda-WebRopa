@@ -1,0 +1,19 @@
+.migas { font-size: .9rem; color: var(--tinta-suave); margin-bottom: 1rem; }
+.detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.foto { overflow: hidden; background: #f3ebe2; }
+.foto img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.grande { font-size: 1.6rem; margin: 0 0 .75rem; }
+.stock { color: var(--tinta-suave); }
+.tallas { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tallas legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.opcion-talla {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; min-height: 44px; padding: 0 .75rem;
+  border: 1px solid #cbbcad; border-radius: 10px; cursor: pointer; font-weight: 600; background: #fff;
+}
+.opcion-talla input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion-talla.elegida { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.opcion-talla:has(input:focus-visible) { outline: 3px solid var(--acento); outline-offset: 2px; }
+.cantidad { max-width: 140px; }
+@media (max-width: 760px) { .detalle { grid-template-columns: 1fr; gap: 1.25rem; } }
+.migas span[aria-hidden] { margin-inline: .4rem; }

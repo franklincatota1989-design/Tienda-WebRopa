@@ -1,0 +1,81 @@
+<div class="contenedor">
+  @if (pedido(); as p) {
+    <!-- Confirmación: muestra el número del pedido -->
+    <section class="confirmacion tarjeta" aria-labelledby="titulo-ok">
+      <div class="icono" aria-hidden="true">✓</div>
+      <h1 id="titulo-ok" tabindex="-1">¡Gracias, {{ p.cliente }}!</h1>
+      <p>Tu pedido fue registrado con el número</p>
+      <p class="numero">#{{ p.id }}</p>
+      <p>Total: <strong>{{ p.total | currency: 'USD' }}</strong> · Estado: <span class="etiqueta">{{ p.estado }}</span></p>
+      <p>Te contactaremos al {{ p.telefono }} para coordinar la entrega en: {{ p.direccion_envio }}.</p>
+      <a routerLink="/" class="btn btn-primario">Seguir comprando</a>
+    </section>
+  } @else if (carrito.items().length === 0) {
+    <h1>Finalizar compra</h1>
+    <p class="alerta alerta-info">Tu carrito está vacío. Agrega prendas antes de comprar.</p>
+    <a routerLink="/" class="btn btn-primario">Ver el catálogo</a>
+  } @else {
+    <h1>Finalizar compra</h1>
+    <div class="disposicion">
+      <form [formGroup]="form" (ngSubmit)="confirmar()" class="tarjeta formulario" novalidate>
+        <h2>Datos de envío</h2>
+
+        @if (error()) {
+          <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+        }
+
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" formControlName="nombre" autocomplete="name"
+                 [attr.aria-invalid]="invalido('nombre')" aria-describedby="error-nombre">
+          @if (invalido('nombre')) {
+            <p id="error-nombre" class="error-campo">Escribe tu nombre (mínimo 3 letras).</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email"
+                 [attr.aria-invalid]="invalido('email')" aria-describedby="error-email">
+          @if (invalido('email')) {
+            <p id="error-email" class="error-campo">Escribe un correo válido, por ejemplo nombre&#64;gmail.com.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Celular</label>
+          <input id="telefono" type="tel" inputmode="numeric" formControlName="telefono" autocomplete="tel"
+                 maxlength="10" [attr.aria-invalid]="invalido('telefono')" aria-describedby="ayuda-telefono error-telefono">
+          <span id="ayuda-telefono" class="ayuda">10 dígitos, ej. 0991234567</span>
+          @if (invalido('telefono')) {
+            <p id="error-telefono" class="error-campo">El celular debe tener 10 dígitos y empezar con 0.</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="direccion">Dirección de entrega</label>
+          <textarea id="direccion" formControlName="direccion" autocomplete="street-address"
+                    [attr.aria-invalid]="invalido('direccion')" aria-describedby="error-direccion"></textarea>
+          @if (invalido('direccion')) {
+            <p id="error-direccion" class="error-campo">Escribe la dirección completa (mínimo 5 caracteres).</p>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primario" [disabled]="enviando()">
+          {{ enviando() ? 'Registrando pedido…' : 'Confirmar pedido' }}
+        </button>
+      </form>
+
+      <aside class="tarjeta resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Tu pedido</h2>
+        <ul role="list">
+          @for (i of carrito.items(); track i.producto_id + '-' + i.talla) {
+            <li><span>{{ i.cantidad }} × {{ i.nombre }} ({{ i.talla }})</span><span>{{ i.precio * i.cantidad | currency: 'USD' }}</span></li>
+          }
+        </ul>
+        <p class="total"><span>Total</span><span>{{ carrito.total() | currency: 'USD' }}</span></p>
+        <a routerLink="/carrito">Modificar carrito</a>
+      </aside>
+    </div>
+  }
+</div>

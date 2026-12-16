@@ -1,0 +1,60 @@
+<div class="contenedor">
+  <nav aria-label="Ruta de navegación" class="migas">
+    <a routerLink="/">Catálogo</a> <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ producto()?.nombre ?? 'Producto' }}</span>
+  </nav>
+
+  @if (error()) {
+    <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+    <a routerLink="/" class="btn btn-secundario">Volver al catálogo</a>
+  } @else if (!producto()) {
+    <p class="cargando" aria-live="polite">Cargando prenda…</p>
+  } @else {
+    @let p = producto()!;
+    <article class="detalle">
+      <div class="foto tarjeta">
+        <img [src]="p.imagen_url || 'sin-imagen.svg'" (error)="sinImagen($event)" [alt]="p.nombre" width="600" height="600">
+      </div>
+
+      <div class="datos">
+        <span class="etiqueta">{{ p.categoria }}</span>
+        <h1>{{ p.nombre }}</h1>
+        <p class="precio grande">{{ p.precio | currency: 'USD' }}</p>
+        <p>{{ p.descripcion }}</p>
+
+        @if (p.stock === 0) {
+          <p class="alerta alerta-info">Esta prenda está agotada por ahora.</p>
+        } @else {
+          <p class="stock">Disponibles: <strong>{{ p.stock }}</strong></p>
+
+          <form (ngSubmit)="agregar()" class="compra">
+            <fieldset class="tallas">
+              <legend>Talla</legend>
+              @for (t of tallas(); track t) {
+                <label class="opcion-talla" [class.elegida]="talla() === t">
+                  <input type="radio" name="talla" [value]="t" [ngModel]="talla()" (ngModelChange)="talla.set($event)">
+                  {{ t }}
+                </label>
+              }
+            </fieldset>
+
+            <div class="campo cantidad">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" name="cantidad" type="number" min="1" [max]="p.stock"
+                     [ngModel]="cantidad()" (ngModelChange)="cantidad.set($event)">
+            </div>
+
+            <button type="submit" class="btn btn-primario">Agregar al carrito</button>
+          </form>
+        }
+
+        <p class="sr-only" aria-live="polite">{{ mensaje() }}</p>
+        @if (mensaje()) {
+          <div class="alerta alerta-exito">
+            {{ mensaje() }} <a routerLink="/carrito">Ver carrito</a>
+          </div>
+        }
+      </div>
+    </article>
+  }
+</div>

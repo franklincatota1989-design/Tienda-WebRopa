@@ -1,0 +1,46 @@
+<section class="portada">
+  <div class="contenedor">
+    <p class="antetitulo">Nueva colección</p>
+    <h1>Ropa urbana con alma andina</h1>
+    <p>Camisetas, buzos y accesorios hechos en Ecuador. Elige tu talla y recibe tu pedido en casa.</p>
+  </div>
+</section>
+
+<section class="contenedor" aria-labelledby="titulo-catalogo">
+  <h2 id="titulo-catalogo">Catálogo</h2>
+
+  <form class="filtros" [formGroup]="filtros" role="search" (submit)="$event.preventDefault()">
+    <div class="campo">
+      <label for="buscar">Buscar prenda</label>
+      <input id="buscar" type="search" formControlName="buscar" placeholder="Ej. jean, buzo, camiseta" autocomplete="off">
+    </div>
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" formControlName="categoria">
+        <option [ngValue]="null">Todas las categorías</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </div>
+    <button type="button" class="btn btn-texto" (click)="limpiar()">Limpiar filtros</button>
+  </form>
+
+  @if (error()) {
+    <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <p class="resultado" aria-live="polite">
+    @if (cargando()) { Cargando prendas… } @else { {{ productos().length }} prenda(s) encontrada(s) }
+  </p>
+
+  @if (!cargando() && productos().length === 0 && !error()) {
+    <p class="alerta alerta-info">No encontramos prendas con esos filtros. Prueba con otra búsqueda.</p>
+  }
+
+  <ul class="rejilla" role="list">
+    @for (p of productos(); track p.id) {
+      <li><app-tarjeta-producto [producto]="p" /></li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,32 @@
+.encabezado {
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(251 247 242 / 94%);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--borde);
+}
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+.marca {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--fuente-titulo); font-size: 1.35rem; font-weight: 700;
+  color: var(--tinta); text-decoration: none;
+}
+.marca em { font-style: normal; color: var(--acento); }
+nav ul { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+nav a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  min-height: 44px; padding: .4rem .8rem; border-radius: 999px;
+  color: var(--tinta); text-decoration: none; font-weight: 500;
+}
+nav a:hover { background: var(--acento-suave); color: var(--tinta); }
+nav a.activo { background: var(--tinta); color: #fff; }
+.contador {
+  min-width: 1.5rem; padding: 0 .35rem; border-radius: 999px;
+  background: var(--acento); color: #fff; font-size: .8rem; font-weight: 600; text-align: center;
+}
+nav a.activo .contador { background: #fff; color: var(--tinta); }
+
+@media (max-width: 560px) {
+  .marca span { display: none; }
+  .enlace-carrito > span:not(.contador) { display: none; }
+  nav a { padding-inline: .6rem; }
+}

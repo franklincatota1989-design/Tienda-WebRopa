@@ -1,0 +1,17 @@
+<div class="contenedor">
+  <div class="cabecera">
+    <div>
+      <h1>Panel de administración</h1>
+      <p class="saludo">Hola, {{ auth.nombre() }}</p>
+    </div>
+    <button type="button" class="btn btn-secundario btn-pequeno" (click)="salir()">Cerrar sesión</button>
+  </div>
+
+  <nav aria-label="Secciones del panel" class="pestanas">
+    <a routerLink="pedidos" routerLinkActive="activa" ariaCurrentWhenActive="page">Pedidos</a>
+    <a routerLink="productos" routerLinkActive="activa" ariaCurrentWhenActive="page">Productos</a>
+    <a routerLink="categorias" routerLinkActive="activa" ariaCurrentWhenActive="page">Categorías</a>
+  </nav>
+
+  <router-outlet />
+</div>

@@ -1,0 +1,12 @@
+.titulo { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.titulo h2 { margin: 0 0 1rem; }
+.filtro { min-width: 200px; }
+small { color: var(--tinta-suave); }
+.estado { min-height: 36px; padding: .25rem .5rem; width: auto; font-weight: 600; text-transform: capitalize; }
+.estado[data-estado="pendiente"] { background: var(--aviso-fondo); }
+.estado[data-estado="enviado"] { background: #e5eefc; }
+.estado[data-estado="entregado"] { background: var(--exito-fondo); }
+.seleccionada td { background: #fdf8f3; }
+.fila-detalle > td { background: #fdf8f3; }
+.detalle { background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+.detalle th { background: #f5eee6; }

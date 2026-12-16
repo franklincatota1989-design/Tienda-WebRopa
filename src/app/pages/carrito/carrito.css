@@ -1,0 +1,25 @@
+.vacio { padding: 2rem; text-align: center; }
+.disposicion { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.linea { display: grid; grid-template-columns: 96px 1fr auto; gap: 1rem; padding: .75rem; align-items: center; }
+.linea img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; background: #f3ebe2; }
+.linea h2 { font-size: 1.05rem; margin: 0; }
+.linea h2 a { color: var(--tinta); }
+.linea p { margin: .15rem 0 .5rem; color: var(--tinta-suave); }
+.controles { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.cantidad { display: inline-flex; align-items: center; gap: .35rem; }
+.cantidad input { width: 64px; text-align: center; min-height: 36px; }
+.subtotal { margin: 0; font-size: 1.05rem; }
+.resumen { padding: 1.25rem; position: sticky; top: 84px; }
+.fila { display: flex; justify-content: space-between; margin: 0 0 .5rem; }
+.total { border-top: 1px solid var(--borde); padding-top: .75rem; font-weight: 700; font-size: 1.2rem; }
+.ancho { width: 100%; margin-top: .5rem; }
+@media (max-width: 860px) {
+  .disposicion { grid-template-columns: 1fr; }
+  .resumen { position: static; }
+}
+@media (max-width: 520px) {
+  .linea { grid-template-columns: 72px 1fr; }
+  .linea img { width: 72px; height: 72px; }
+  .subtotal { grid-column: 2; }
+}

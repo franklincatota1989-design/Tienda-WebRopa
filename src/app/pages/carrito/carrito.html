@@ -1,0 +1,46 @@
+<div class="contenedor">
+  <h1>Tu carrito</h1>
+
+  @if (carrito.items().length === 0) {
+    <div class="vacio tarjeta">
+      <p>Tu carrito está vacío.</p>
+      <a routerLink="/" class="btn btn-primario">Ver el catálogo</a>
+    </div>
+  } @else {
+    <div class="disposicion">
+      <ul class="lista" role="list">
+        @for (item of carrito.items(); track item.producto_id + '-' + item.talla) {
+          <li class="linea tarjeta">
+            <img [src]="item.imagen_url || 'sin-imagen.svg'" (error)="sinImagen($event)" alt="" width="96" height="96">
+            <div class="datos">
+              <h2><a [routerLink]="['/producto', item.producto_id]">{{ item.nombre }}</a></h2>
+              <p>Talla {{ item.talla }} · {{ item.precio | currency: 'USD' }} c/u</p>
+              <div class="controles">
+                <div class="cantidad" role="group" [attr.aria-label]="'Cantidad de ' + item.nombre">
+                  <button type="button" class="btn btn-secundario btn-pequeno" (click)="sumar(item, -1)"
+                          [disabled]="item.cantidad <= 1" aria-label="Quitar una unidad">−</button>
+                  <input type="number" min="1" [max]="item.stock" [value]="item.cantidad"
+                         (change)="cambiar(item, $any($event.target).value)"
+                         [attr.aria-label]="'Cantidad de ' + item.nombre">
+                  <button type="button" class="btn btn-secundario btn-pequeno" (click)="sumar(item, 1)"
+                          [disabled]="item.cantidad >= item.stock" aria-label="Agregar una unidad">+</button>
+                </div>
+                <button type="button" class="btn btn-texto" (click)="carrito.quitar(item)">Quitar</button>
+              </div>
+            </div>
+            <p class="subtotal precio">{{ item.precio * item.cantidad | currency: 'USD' }}</p>
+          </li>
+        }
+      </ul>
+
+      <aside class="resumen tarjeta" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen</h2>
+        <p class="fila"><span>Prendas</span><span>{{ carrito.cantidadTotal() }}</span></p>
+        <p class="fila"><span>Envío</span><span>Gratis</span></p>
+        <p class="fila total" aria-live="polite"><span>Total</span><span>{{ carrito.total() | currency: 'USD' }}</span></p>
+        <a routerLink="/checkout" class="btn btn-primario ancho">Finalizar compra</a>
+        <a routerLink="/" class="btn btn-texto ancho">Seguir comprando</a>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,30 @@
+.portada {
+  margin: -1.5rem 0 2rem;
+  padding: 3rem 0 2.5rem;
+  background:
+    linear-gradient(120deg, rgb(143 59 29 / 92%), rgb(78 93 47 / 88%)),
+    repeating-linear-gradient(45deg, #fff2 0 12px, transparent 12px 24px);
+  color: #fff;
+}
+.portada h1 { color: #fff; max-width: 18ch; }
+.portada p { max-width: 52ch; margin: 0; font-size: 1.05rem; }
+.antetitulo { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem !important; font-weight: 600; margin-bottom: .5rem !important; opacity: .9; }
+
+.filtros {
+  display: grid; grid-template-columns: 2fr 1fr auto; gap: 0 1rem; align-items: end;
+  padding: 1rem 1rem 0; margin-bottom: 1rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.filtros .btn { margin-bottom: 1rem; }
+.resultado { color: var(--tinta-suave); margin: 0 0 1rem; }
+
+.rejilla {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .filtros { grid-template-columns: 1fr; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+}

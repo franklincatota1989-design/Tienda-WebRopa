@@ -1,0 +1,70 @@
+<div class="titulo">
+  <h2>Pedidos</h2>
+  <div class="campo filtro">
+    <label for="filtro-estado">Filtrar por estado</label>
+    <select id="filtro-estado" [ngModel]="filtro()" (ngModelChange)="filtrar($event)">
+      <option value="">Todos</option>
+      @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+    </select>
+  </div>
+</div>
+
+<p class="sr-only" aria-live="polite">{{ mensaje() }}</p>
+@if (mensaje()) { <p class="alerta alerta-exito">{{ mensaje() }}</p> }
+@if (error()) { <p class="alerta alerta-error" role="alert">{{ error() }}</p> }
+
+@if (cargando()) {
+  <p class="cargando">Cargando pedidos…</p>
+} @else {
+  <div class="tabla-envoltura">
+    <table>
+      <caption class="sr-only">Pedidos de la tienda</caption>
+      <thead>
+        <tr><th scope="col">N.º</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Prendas</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col">Detalle</th></tr>
+      </thead>
+      <tbody>
+        @for (p of pedidos(); track p.id) {
+          <tr [class.seleccionada]="abierto()?.id === p.id">
+            <td><strong>#{{ p.id }}</strong></td>
+            <td>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ p.cliente }}<br><small>{{ p.email }}</small></td>
+            <td>{{ p.prendas }}</td>
+            <td>{{ p.total | currency: 'USD' }}</td>
+            <td>
+              <label class="sr-only" [for]="'estado-' + p.id">Estado del pedido {{ p.id }}</label>
+              <select [id]="'estado-' + p.id" class="estado" [attr.data-estado]="p.estado"
+                      [ngModel]="p.estado" (ngModelChange)="cambiarEstado(p, $event)">
+                @for (e of estados; track e) { <option [value]="e">{{ e }}</option> }
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-secundario btn-pequeno" (click)="verDetalle(p)"
+                      [attr.aria-expanded]="abierto()?.id === p.id" [attr.aria-controls]="'detalle-' + p.id">
+                {{ abierto()?.id === p.id ? 'Ocultar' : 'Ver' }}
+              </button>
+            </td>
+          </tr>
+          @if (abierto()?.id === p.id) {
+            @let d = abierto()!;
+            <tr class="fila-detalle">
+              <td colspan="7" [id]="'detalle-' + p.id">
+                <p><strong>Envío:</strong> {{ d.direccion_envio }} · <strong>Celular:</strong> {{ d.telefono }}</p>
+                <table class="detalle">
+                  <thead><tr><th scope="col">Prenda</th><th scope="col">Talla</th><th scope="col">Cant.</th><th scope="col">P. unitario</th><th scope="col">Subtotal</th></tr></thead>
+                  <tbody>
+                    @for (l of d.detalle; track $index) {
+                      <tr><td>{{ l.nombre }}</td><td>{{ l.talla }}</td><td>{{ l.cantidad }}</td><td>{{ l.precio_unitario | currency: 'USD' }}</td><td>{{ l.subtotal | currency: 'USD' }}</td></tr>
+                    }
+                  </tbody>
+                  <tfoot><tr><td colspan="4"><strong>Total</strong></td><td><strong>{{ d.total | currency: 'USD' }}</strong></td></tr></tfoot>
+                </table>
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr><td colspan="7">No hay pedidos{{ filtro() ? ' con estado "' + filtro() + '"' : '' }}.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
