@@ -53,6 +53,11 @@ export class AdminPedidos implements OnInit {
 
   cambiarEstado(p: Pedido, estado: EstadoPedido): void {
     this.error.set('');
+        // Cancelar devuelve el stock y no se puede deshacer: pedir confirmación
+    if (estado === 'cancelado' && !confirm(`¿Cancelar el pedido #${p.id}? Las prendas vuelven al stock y no se puede deshacer.`)) {
+      this.cargar();   // el select vuelve a mostrar el estado anterior
+      return;
+    }
     this.servicio.cambiarEstado(p.id, estado).subscribe({
       next: actualizado => {
         this.mensaje.set(`Pedido #${p.id} marcado como "${actualizado.estado}".`);
@@ -60,7 +65,10 @@ export class AdminPedidos implements OnInit {
         const abierto = this.abierto();
         if (abierto?.id === p.id) this.abierto.set({ ...abierto, estado: actualizado.estado });
       },
-      error: err => this.error.set(mensajeError(err)),
+            error: err => {
+        this.error.set(mensajeError(err));
+        this.cargar();   // si la API no lo permitió, el select vuelve al estado real
+      },
     });
   }
 }

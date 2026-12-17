@@ -29,7 +29,8 @@ export class ProductoService {
     return this.http.put<Producto>(`${this.url}/${id}`, datos);
   }
 
-  eliminar(id: number): Observable<void> {
+    // DELETE en la API = desactivar (UPDATE activo = false), no borra la fila
+  desactivar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

@@ -10,9 +10,13 @@
         <li>
           <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
         </li>
-        <li>
-          <a routerLink="/admin" routerLinkActive="activo">{{ auth.esAdmin() ? 'Panel' : 'Admin' }}</a>
-        </li>
+                @if (auth.esAdmin()) {
+          <li><a routerLink="/admin" routerLinkActive="activo">Panel</a></li>
+        } @else if (auth.esCliente()) {
+          <li><a routerLink="/mis-pedidos" routerLinkActive="activo">Mis pedidos</a></li>
+        } @else {
+          <li><a routerLink="/ingresar" routerLinkActive="activo">Ingresar</a></li>
+        }
         <li>
           <a routerLink="/carrito" routerLinkActive="activo" class="enlace-carrito">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"

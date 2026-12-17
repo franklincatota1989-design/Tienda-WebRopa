@@ -6,6 +6,7 @@ small { color: var(--tinta-suave); }
 .estado[data-estado="pendiente"] { background: var(--aviso-fondo); }
 .estado[data-estado="enviado"] { background: #e5eefc; }
 .estado[data-estado="entregado"] { background: var(--exito-fondo); }
+.estado[data-estado="cancelado"] { background: var(--error-fondo); color: var(--error); }
 .seleccionada td { background: #fdf4f6; }
 .fila-detalle > td { background: #fdf4f6; }
 .detalle { background: #fff; border: 1px solid var(--borde); border-radius: 8px; }

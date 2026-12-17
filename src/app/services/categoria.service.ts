@@ -21,7 +21,8 @@ export class CategoriaService {
     return this.http.put<Categoria>(`${this.url}/${id}`, { nombre });
   }
 
-  eliminar(id: number): Observable<void> {
+    // DELETE en la API = desactivar (UPDATE activo = false), no borra la fila
+  desactivar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

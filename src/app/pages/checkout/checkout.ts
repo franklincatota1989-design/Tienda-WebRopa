@@ -4,9 +4,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CarritoService } from '../../services/carrito.service';
 import { PedidoService } from '../../services/pedido.service';
-import { Pedido } from '../../models/tienda.models';
+import { AuthService } from '../../services/auth.service';
+import { Pedido, Perfil } from '../../models/tienda.models';
 import { mensajeError } from '../../models/mensaje-error';
 
+// Finalizar compra: solo con sesión de cliente (clienteGuard en la ruta)
 @Component({
   imports: [ReactiveFormsModule, RouterLink, CurrencyPipe],
   selector: 'app-checkout',
@@ -16,19 +18,30 @@ import { mensajeError } from '../../models/mensaje-error';
 export class Checkout {
   protected carrito = inject(CarritoService);
   private pedidoService = inject(PedidoService);
+  private auth = inject(AuthService);
   private fb = inject(FormBuilder).nonNullable;
 
+  protected perfil = signal<Perfil | null>(null);
   protected enviando = signal(false);
   protected error = signal('');
   protected pedido = signal<Pedido | null>(null);   // pedido creado → pantalla de confirmación
 
-  // Formulario reactivo con validaciones (las mismas reglas que revisa la API)
+  // Solo los datos de entrega: el nombre y el correo salen de la cuenta
   protected form = this.fb.group({
-    nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email]],
     telefono: ['', [Validators.required, Validators.pattern(/^0\d{9}$/)]],
     direccion: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(200)]],
   });
+
+  constructor() {
+    // Llenar el formulario con lo que el cliente guardó al registrarse
+    this.auth.perfil().subscribe({
+      next: p => {
+        this.perfil.set(p);
+        this.form.patchValue({ telefono: p.telefono, direccion: p.direccion });
+      },
+      error: err => this.error.set(mensajeError(err)),
+    });
+  }
 
   // ¿Mostrar el error de un campo? Solo después de tocarlo
   invalido(campo: keyof typeof this.form.controls): boolean {
@@ -39,7 +52,6 @@ export class Checkout {
   confirmar(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      // Llevar el foco al primer campo con error
       document.querySelector<HTMLElement>('form .ng-invalid')?.focus();
       return;
     }
@@ -48,7 +60,8 @@ export class Checkout {
     const items = this.carrito.items().map(i => ({
       producto_id: i.producto_id, cantidad: i.cantidad, talla: i.talla,
     }));
-    this.pedidoService.crear({ cliente: this.form.getRawValue(), items }).subscribe({
+    // Nunca se envía el precio ni el id del cliente: la API los toma de la BD y del token
+    this.pedidoService.crear({ ...this.form.getRawValue(), items }).subscribe({
       next: pedido => {
         this.pedido.set(pedido);
         this.carrito.vaciar();

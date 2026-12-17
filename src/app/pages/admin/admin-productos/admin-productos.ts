@@ -95,11 +95,12 @@ export class AdminProductos implements OnInit {
     });
   }
 
-  eliminar(p: Producto): void {
-    if (!confirm(`¿Eliminar "${p.nombre}" del catálogo?`)) return;
+    // No se borra de la base: se desactiva (activo = false) y deja de verse en el catálogo
+  desactivar(p: Producto): void {
+    if (!confirm(`¿Está seguro de desactivar "${p.nombre}"? Ya no se verá en el catálogo.`)) return;
     this.error.set('');
-    this.productoService.eliminar(p.id).subscribe({
-      next: () => { this.mensaje.set(`Producto "${p.nombre}" eliminado.`); this.cargar(); },
+    this.productoService.desactivar(p.id).subscribe({
+      next: () => { this.mensaje.set(`"${p.nombre}" se desactivó.`); this.cargar(); },
       error: err => this.error.set(mensajeError(err)),
     });
   }

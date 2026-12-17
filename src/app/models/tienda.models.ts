@@ -39,21 +39,35 @@ export interface ItemCarrito {
   cantidad: number;
 }
 
-export interface DatosCliente {
+// Lo que se envía en POST /api/pedidos (cliente con sesión).
+// El nombre y el correo salen de la cuenta; aquí solo van los datos de entrega.
+export interface NuevoPedido {
+  telefono: string;
+  direccion: string;
+  items: { producto_id: number; cantidad: number; talla: string }[];
+}
+
+// Lo que se envía en POST /api/auth/registro
+export interface DatosRegistro {
   nombre: string;
   email: string;
   telefono: string;
   direccion: string;
+  password: string;
 }
 
-// Lo que se envía en POST /api/pedidos
-export interface NuevoPedido {
-  cliente: DatosCliente;
-  items: { producto_id: number; cantidad: number; talla: string }[];
+// GET /api/auth/perfil
+export interface Perfil {
+  id: number;
+  nombre: string;
+  email: string;
+  telefono: string;
+  direccion: string;
+  rol: 'cliente' | 'admin';
 }
 
-export type EstadoPedido = 'pendiente' | 'enviado' | 'entregado';
-export const ESTADOS: EstadoPedido[] = ['pendiente', 'enviado', 'entregado'];
+export type EstadoPedido = 'pendiente' | 'enviado' | 'entregado' | 'cancelado';
+export const ESTADOS: EstadoPedido[] = ['pendiente', 'enviado', 'entregado', 'cancelado'];
 
 export interface LineaPedido {
   producto_id: number;
@@ -70,8 +84,8 @@ export interface Pedido {
   fecha: string;
   estado: EstadoPedido;
   total: string;
-  cliente: string;
-  email: string;
+  cliente?: string;
+  email?: string;
   prendas?: number;
   telefono?: string;
   direccion_envio?: string;
@@ -80,5 +94,5 @@ export interface Pedido {
 
 export interface RespuestaLogin {
   token: string;
-  usuario: { id: number; nombre: string; rol: string };
+  usuario: { id: number; nombre: string; email?: string; rol: string };
 }

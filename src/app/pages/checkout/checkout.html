@@ -8,7 +8,10 @@
       <p class="numero">#{{ p.id }}</p>
       <p>Total: <strong>{{ p.total | currency: 'USD' }}</strong> · Estado: <span class="etiqueta">{{ p.estado }}</span></p>
       <p>Te contactaremos al {{ p.telefono }} para coordinar la entrega en: {{ p.direccion_envio }}.</p>
-      <a routerLink="/" class="btn btn-primario">Seguir comprando</a>
+      <div class="acciones">
+        <a routerLink="/mis-pedidos" class="btn btn-secundario">Ver mis pedidos</a>
+        <a routerLink="/" class="btn btn-primario">Seguir comprando</a>
+      </div>
     </section>
   } @else if (carrito.items().length === 0) {
     <h1>Finalizar compra</h1>
@@ -24,23 +27,9 @@
           <p class="alerta alerta-error" role="alert">{{ error() }}</p>
         }
 
-        <div class="campo">
-          <label for="nombre">Nombre completo</label>
-          <input id="nombre" formControlName="nombre" autocomplete="name"
-                 [attr.aria-invalid]="invalido('nombre')" aria-describedby="error-nombre">
-          @if (invalido('nombre')) {
-            <p id="error-nombre" class="error-campo">Escribe tu nombre (mínimo 3 letras).</p>
-          }
-        </div>
-
-        <div class="campo">
-          <label for="email">Correo electrónico</label>
-          <input id="email" type="email" formControlName="email" autocomplete="email"
-                 [attr.aria-invalid]="invalido('email')" aria-describedby="error-email">
-          @if (invalido('email')) {
-            <p id="error-email" class="error-campo">Escribe un correo válido, por ejemplo nombre&#64;gmail.com.</p>
-          }
-        </div>
+        @if (perfil(); as p) {
+          <p class="cuenta">Compras como <strong>{{ p.nombre }}</strong> · {{ p.email }}</p>
+        }
 
         <div class="campo">
           <label for="telefono">Celular</label>

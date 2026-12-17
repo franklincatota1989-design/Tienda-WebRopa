@@ -9,9 +9,13 @@ export class PedidoService {
   private http = inject(HttpClient);
   private url = `${environment.apiUrl}/pedidos`;
 
-  // Tienda: registrar el pedido del formulario de compra
+  // Tienda (cliente con sesión): registrar el pedido y ver sus pedidos
   crear(pedido: NuevoPedido): Observable<Pedido> {
     return this.http.post<Pedido>(this.url, pedido);
+  }
+
+  misPedidos(): Observable<Pedido[]> {
+    return this.http.get<Pedido[]>(`${this.url}/mios`);
   }
 
   // Panel: listar (opcionalmente por estado), ver uno y cambiar su estado

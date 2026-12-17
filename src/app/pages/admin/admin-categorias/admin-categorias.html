@@ -33,8 +33,8 @@
           <td class="botones">
             <button type="button" class="btn btn-secundario btn-pequeno" (click)="editar(c)"
                     [attr.aria-label]="'Editar ' + c.nombre">Editar</button>
-            <button type="button" class="btn btn-peligro btn-pequeno" (click)="eliminar(c)"
-                    [attr.aria-label]="'Eliminar ' + c.nombre">Eliminar</button>
+                        <button type="button" class="btn btn-peligro btn-pequeno" (click)="desactivar(c)"
+                    [attr.aria-label]="'Desactivar ' + c.nombre">Desactivar</button>
           </td>
         </tr>
       } @empty {

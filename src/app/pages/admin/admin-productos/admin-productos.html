@@ -83,7 +83,7 @@
           <td [class.sin-stock]="p.stock === 0">{{ p.stock }}</td>
           <td class="botones">
             <button type="button" class="btn btn-secundario btn-pequeno" (click)="editar(p)" [attr.aria-label]="'Editar ' + p.nombre">Editar</button>
-            <button type="button" class="btn btn-peligro btn-pequeno" (click)="eliminar(p)" [attr.aria-label]="'Eliminar ' + p.nombre">Eliminar</button>
+                        <button type="button" class="btn btn-peligro btn-pequeno" (click)="desactivar(p)" [attr.aria-label]="'Desactivar ' + p.nombre">Desactivar</button>
           </td>
         </tr>
       } @empty {

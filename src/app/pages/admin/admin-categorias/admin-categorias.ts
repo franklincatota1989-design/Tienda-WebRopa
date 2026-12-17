@@ -68,11 +68,12 @@ export class AdminCategorias implements OnInit {
     });
   }
 
-  eliminar(c: Categoria): void {
-    if (!confirm(`¿Eliminar la categoría "${c.nombre}"?`)) return;
+    // No se borra de la base: se desactiva (activo = false)
+  desactivar(c: Categoria): void {
+    if (!confirm(`¿Está seguro de desactivar la categoría "${c.nombre}"? Ya no se verá en la tienda.`)) return;
     this.error.set('');
-    this.servicio.eliminar(c.id).subscribe({
-      next: () => { this.mensaje.set(`Categoría "${c.nombre}" eliminada.`); this.cargar(); },
+    this.servicio.desactivar(c.id).subscribe({
+      next: () => { this.mensaje.set(`Categoría "${c.nombre}" desactivada.`); this.cargar(); },
       error: err => this.error.set(mensajeError(err)),
     });
   }

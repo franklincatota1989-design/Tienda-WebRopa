@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { RespuestaLogin } from '../models/tienda.models';
+import { DatosRegistro, Perfil, RespuestaLogin } from '../models/tienda.models';
 
 const CLAVE = 'kuyay-sesion';
 
@@ -12,35 +12,51 @@ interface Sesion {
   rol: string;
 }
 
-// Inicio de sesión del administrador con JWT
+// Sesión con JWT para clientes y para el administrador
 @Service()
 export class AuthService {
   private http = inject(HttpClient);
+  private url = `${environment.apiUrl}/auth`;
   private readonly sesion = signal<Sesion | null>(this.leer());
 
   readonly nombre = computed(() => this.sesion()?.nombre ?? '');
-  readonly esAdmin = computed(() => {
+  // ¿Hay una sesión válida (cualquier rol)?
+  readonly haySesion = computed(() => {
     const s = this.sesion();
-    return !!s && s.rol === 'admin' && !this.expirado(s.token);
+    return !!s && !this.expirado(s.token);
   });
+  readonly esAdmin = computed(() => this.haySesion() && this.sesion()?.rol === 'admin');
+  readonly esCliente = computed(() => this.haySesion() && this.sesion()?.rol === 'cliente');
 
   get token(): string | null {
     return this.sesion()?.token ?? null;
   }
 
   login(email: string, password: string): Observable<RespuestaLogin> {
-    return this.http.post<RespuestaLogin>(`${environment.apiUrl}/auth/login`, { email, password }).pipe(
-      tap(r => {
-        const s: Sesion = { token: r.token, nombre: r.usuario.nombre, rol: r.usuario.rol };
-        this.sesion.set(s);
-        try { localStorage.setItem(CLAVE, JSON.stringify(s)); } catch { /* sin almacenamiento */ }
-      }),
-    );
+    return this.http.post<RespuestaLogin>(`${this.url}/login`, { email, password })
+      .pipe(tap(r => this.guardar(r)));
+  }
+
+  // Crea la cuenta (siempre como cliente) y deja la sesión iniciada
+  registro(datos: DatosRegistro): Observable<RespuestaLogin> {
+    return this.http.post<RespuestaLogin>(`${this.url}/registro`, datos)
+      .pipe(tap(r => this.guardar(r)));
+  }
+
+  // Datos de la cuenta (para llenar el formulario de compra)
+  perfil(): Observable<Perfil> {
+    return this.http.get<Perfil>(`${this.url}/perfil`);
   }
 
   logout(): void {
     this.sesion.set(null);
     try { localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ }
+  }
+
+  private guardar(r: RespuestaLogin): void {
+    const s: Sesion = { token: r.token, nombre: r.usuario.nombre, rol: r.usuario.rol };
+    this.sesion.set(s);
+    try { localStorage.setItem(CLAVE, JSON.stringify(s)); } catch { /* sin almacenamiento */ }
   }
 
   // El token JWT trae la fecha de expiración (exp) en su parte central

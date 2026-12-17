@@ -11,3 +11,5 @@
 }
 .numero { font-family: var(--fuente-titulo); font-size: 2.6rem; font-weight: 700; color: var(--acento); margin: 0 0 .5rem; }
 @media (max-width: 860px) { .disposicion { grid-template-columns: 1fr; } .resumen { order: -1; } }
+.cuenta { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: var(--radio); background: var(--acento-suave); }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }

@@ -1,0 +1,99 @@
+<div class="contenedor">
+  <section class="tarjeta caja" aria-labelledby="titulo-acceso">
+    <h1 id="titulo-acceso">{{ modo() === 'ingresar' ? 'Ingresa a tu cuenta' : 'Crea tu cuenta' }}</h1>
+    <p class="sub">
+      {{ modo() === 'ingresar'
+        ? 'Inicia sesión para finalizar tu compra y ver tus pedidos.'
+        : 'Regístrate una vez y compra más rápido la próxima vez.' }}
+    </p>
+
+    <div class="pestanas" role="tablist" aria-label="Tipo de acceso">
+      <button type="button" role="tab" [attr.aria-selected]="modo() === 'ingresar'"
+              [class.activa]="modo() === 'ingresar'" (click)="cambiar('ingresar')">Ingresar</button>
+      <button type="button" role="tab" [attr.aria-selected]="modo() === 'registro'"
+              [class.activa]="modo() === 'registro'" (click)="cambiar('registro')">Crear cuenta</button>
+    </div>
+
+    @if (error()) {
+      <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+    }
+
+    @if (modo() === 'ingresar') {
+      <form [formGroup]="formIngreso" (ngSubmit)="ingresar()" novalidate>
+        <div class="campo">
+          <label for="ing-email">Correo electrónico</label>
+          <input id="ing-email" type="email" formControlName="email" autocomplete="username"
+                 [attr.aria-invalid]="invalido('ingreso', 'email')">
+          @if (invalido('ingreso', 'email')) {
+            <p class="error-campo">Escribe un correo válido.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="ing-password">Clave</label>
+          <input id="ing-password" type="password" formControlName="password" autocomplete="current-password"
+                 [attr.aria-invalid]="invalido('ingreso', 'password')">
+          @if (invalido('ingreso', 'password')) {
+            <p class="error-campo">Escribe tu clave.</p>
+          }
+        </div>
+        <button type="submit" class="btn btn-primario ancho" [disabled]="enviando()">
+          {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+        </button>
+        <p class="cambio">¿No tienes cuenta?
+          <button type="button" class="enlace" (click)="cambiar('registro')">Crea una aquí</button>
+        </p>
+      </form>
+    } @else {
+      <form [formGroup]="formRegistro" (ngSubmit)="registrar()" novalidate>
+        <div class="campo">
+          <label for="reg-nombre">Nombre completo</label>
+          <input id="reg-nombre" formControlName="nombre" autocomplete="name"
+                 [attr.aria-invalid]="invalido('registro', 'nombre')">
+          @if (invalido('registro', 'nombre')) {
+            <p class="error-campo">Escribe tu nombre (mínimo 3 letras).</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="reg-email">Correo electrónico</label>
+          <input id="reg-email" type="email" formControlName="email" autocomplete="email"
+                 [attr.aria-invalid]="invalido('registro', 'email')">
+          @if (invalido('registro', 'email')) {
+            <p class="error-campo">Escribe un correo válido, por ejemplo nombre&#64;gmail.com.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="reg-telefono">Celular</label>
+          <input id="reg-telefono" type="tel" inputmode="numeric" maxlength="10" formControlName="telefono"
+                 autocomplete="tel" [attr.aria-invalid]="invalido('registro', 'telefono')">
+          <span class="ayuda">10 dígitos, ej. 0991234567</span>
+          @if (invalido('registro', 'telefono')) {
+            <p class="error-campo">El celular debe tener 10 dígitos y empezar con 0.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="reg-direccion">Dirección de entrega</label>
+          <textarea id="reg-direccion" formControlName="direccion" autocomplete="street-address"
+                    [attr.aria-invalid]="invalido('registro', 'direccion')"></textarea>
+          @if (invalido('registro', 'direccion')) {
+            <p class="error-campo">Escribe la dirección completa (mínimo 5 caracteres).</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="reg-password">Clave</label>
+          <input id="reg-password" type="password" formControlName="password" autocomplete="new-password"
+                 [attr.aria-invalid]="invalido('registro', 'password')">
+          <span class="ayuda">Mínimo 8 caracteres.</span>
+          @if (invalido('registro', 'password')) {
+            <p class="error-campo">La clave debe tener al menos 8 caracteres.</p>
+          }
+        </div>
+        <button type="submit" class="btn btn-primario ancho" [disabled]="enviando()">
+          {{ enviando() ? 'Creando cuenta…' : 'Crear cuenta' }}
+        </button>
+        <p class="cambio">¿Ya tienes cuenta?
+          <button type="button" class="enlace" (click)="cambiar('ingresar')">Ingresa aquí</button>
+        </p>
+      </form>
+    }
+  </section>
+</div>

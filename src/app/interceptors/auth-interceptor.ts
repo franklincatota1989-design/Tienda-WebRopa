@@ -6,7 +6,8 @@ import { environment } from '../../environments/environment';
 import { AuthService } from '../services/auth.service';
 
 // Agrega "Authorization: Bearer <token>" a las peticiones hacia nuestra API.
-// Si la API responde 401 (token vencido), cierra la sesión y vuelve al login.
+// Si la API responde 401 (token vencido), cierra la sesión y lleva al login
+// que corresponde: el del panel o el de la tienda.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -18,9 +19,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(peticion).pipe(
     catchError((err: HttpErrorResponse) => {
-      if (err.status === 401 && token && !req.url.endsWith('/auth/login')) {
+      const esLogin = req.url.endsWith('/auth/login') || req.url.endsWith('/auth/registro');
+      if (err.status === 401 && token && !esLogin) {
+        const eraAdmin = auth.esAdmin() || router.url.startsWith('/admin');
         auth.logout();
-        router.navigate(['/admin/login']);
+        router.navigate(eraAdmin ? ['/admin/login'] : ['/ingresar']);
       }
       return throwError(() => err);
     }),
