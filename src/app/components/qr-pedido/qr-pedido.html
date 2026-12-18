@@ -1,0 +1,11 @@
+<div class="qr">
+  @if (qr(); as q) {
+    <img [src]="q.qr" [alt]="'Código QR del pedido ' + q.pedido_id" width="200" height="200">
+    <p>Muestra este código al recibir tu pedido.</p>
+    <a [href]="q.qr" [download]="'pedido-' + q.pedido_id + '-qr.png'">Descargar QR</a>
+  } @else if (error()) {
+    <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+  } @else {
+    <p>Generando QR…</p>
+  }
+</div>

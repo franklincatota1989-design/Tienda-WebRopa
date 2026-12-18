@@ -93,6 +93,25 @@ export interface Pedido {
   detalle?: LineaPedido[];
 }
 
+// GET /api/pedidos/:id/qr
+export interface RespuestaQR {
+  pedido_id: number;
+  estado: EstadoPedido;
+  contenido: string;   // la dirección que va DENTRO del QR
+  qr: string;          // imagen en base64: "data:image/png;base64,..."
+}
+
+// GET /api/pedidos/verificar/:codigo → lo que ve quien escanea el QR
+export interface PedidoVerificado {
+  id: number;
+  fecha: string;
+  estado: EstadoPedido;
+  total: string;
+  entregado_en: string | null;
+  cliente: string;
+  detalle: LineaPedido[];
+}
+
 export interface RespuestaLogin {
   token: string;
   usuario: { id: number; nombre: string; email?: string; rol: string };

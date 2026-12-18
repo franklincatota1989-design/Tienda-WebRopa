@@ -32,6 +32,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/cuenta/mis-pedidos/mis-pedidos').then(m => m.MisPedidos),
     title: 'Jeymi Store · Mis pedidos',
   },
+    {
+    path: 'verificar/:codigo',
+    loadComponent: () => import('./pages/verificar/verificar').then(m => m.Verificar),
+    title: 'Jeymi Store · Verificar pedido',
+  },
   {
     path: 'recuperar',
     loadComponent: () => import('./pages/cuenta/recuperar/recuperar').then(m => m.Recuperar),
@@ -64,6 +69,11 @@ export const routes: Routes = [
         path: 'productos',
         loadComponent: () => import('./pages/admin/admin-productos/admin-productos').then(m => m.AdminProductos),
         title: 'Panel · Productos',
+      },
+            {
+        path: 'entregar',
+        loadComponent: () => import('./pages/admin/admin-entregar/admin-entregar').then(m => m.AdminEntregar),
+        title: 'Panel · Entregar',
       },
       {
         path: 'categorias',

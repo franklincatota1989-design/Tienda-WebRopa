@@ -1,0 +1,47 @@
+<div class="contenedor">
+  <section class="tarjeta caja" aria-labelledby="titulo-verificar">
+    <h1 id="titulo-verificar">Verificación del pedido</h1>
+
+    @if (mensaje()) { <p class="alerta alerta-exito" role="status">{{ mensaje() }}</p> }
+    @if (error()) { <p class="alerta alerta-error" role="alert">{{ error() }}</p> }
+
+    @if (pedido(); as p) {
+      <div class="encabezado-pedido">
+        <p class="numero">Pedido #{{ p.id }}</p>
+        <span class="etiqueta" [attr.data-estado]="p.estado">{{ p.estado }}</span>
+      </div>
+
+      <dl class="datos">
+        <div><dt>Cliente</dt><dd>{{ p.cliente }}</dd></div>
+        <div><dt>Fecha</dt><dd>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+        <div><dt>Total</dt><dd>{{ p.total | currency: 'USD' }}</dd></div>
+        @if (p.entregado_en) {
+          <div><dt>Entregado</dt><dd>{{ p.entregado_en | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+        }
+      </dl>
+
+      <ul class="prendas" role="list">
+        @for (d of p.detalle; track $index) {
+          <li>
+            <span>{{ d.cantidad }} × {{ d.nombre }} ({{ d.talla }})</span>
+            <span>{{ d.subtotal | currency: 'USD' }}</span>
+          </li>
+        }
+      </ul>
+
+      @if (puedeEntregar(p)) {
+        <button type="button" class="btn btn-primario ancho" [disabled]="entregando()" (click)="entregar()">
+          {{ entregando() ? 'Guardando…' : 'Marcar como entregado' }}
+        </button>
+      } @else if (p.estado === 'entregado') {
+        <p class="aviso aviso-ok">✓ Este pedido ya fue entregado.</p>
+      } @else if (p.estado === 'cancelado') {
+        <p class="aviso aviso-mal">Este pedido fue cancelado: no se debe entregar.</p>
+      }
+    } @else if (!error()) {
+      <p>Buscando el pedido…</p>
+    }
+
+    <p class="volver"><a routerLink="/">Ir a la tienda</a></p>
+  </section>
+</div>

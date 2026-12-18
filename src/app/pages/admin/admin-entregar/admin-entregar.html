@@ -1,0 +1,16 @@
+<section aria-labelledby="titulo-entregar">
+  <h2 id="titulo-entregar">Entregar un pedido</h2>
+  <p>Escanea el QR del cliente con la cámara del celular (con tu sesión de administrador abierta),
+     o pega aquí el código o el enlace del QR.</p>
+
+  @if (error()) { <p class="alerta alerta-error" role="alert">{{ error() }}</p> }
+
+  <form (ngSubmit)="buscar()" class="tarjeta" style="padding: 1.25rem; max-width: 560px;">
+    <div class="campo">
+      <label for="codigo-qr">Código o enlace del QR</label>
+      <input id="codigo-qr" name="codigo" [(ngModel)]="texto" autocomplete="off"
+             placeholder="ej. c6ec7935-f334-4d52-ba46-9b62d307bae8">
+    </div>
+    <button type="submit" class="btn btn-primario">Buscar pedido</button>
+  </form>
+</section>

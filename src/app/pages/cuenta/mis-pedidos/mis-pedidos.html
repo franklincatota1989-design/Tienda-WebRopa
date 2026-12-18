@@ -25,6 +25,16 @@
             <p class="total">{{ p.total | currency: 'USD' }}</p>
           </div>
           <p class="envio">Entrega en: {{ p.direccion_envio }}</p>
+                    @if (p.estado !== 'cancelado') {
+            <button type="button" class="btn btn-secundario btn-pequeno"
+                    [attr.aria-expanded]="qrAbierto() === p.id"
+                    (click)="qrAbierto.set(qrAbierto() === p.id ? null : p.id)">
+              {{ qrAbierto() === p.id ? 'Ocultar QR' : 'Ver código QR' }}
+            </button>
+            @if (qrAbierto() === p.id) {
+              <div class="qr-caja"><app-qr-pedido [pedidoId]="p.id" /></div>
+            }
+          }
           <ul class="prendas" role="list">
             @for (d of p.detalle ?? []; track $index) {
               <li>

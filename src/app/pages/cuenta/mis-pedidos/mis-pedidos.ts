@@ -4,11 +4,12 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { PedidoService } from '../../../services/pedido.service';
 import { Pedido } from '../../../models/tienda.models';
+import { QrPedido } from '../../../components/qr-pedido/qr-pedido';
 import { mensajeError } from '../../../models/mensaje-error';
 
 // "Mis pedidos": solo los pedidos de la cuenta que inició sesión
 @Component({
-  imports: [RouterLink, CurrencyPipe, DatePipe],
+  imports: [RouterLink, CurrencyPipe, DatePipe, QrPedido],
   selector: 'app-mis-pedidos',
   styleUrl: './mis-pedidos.css',
   templateUrl: './mis-pedidos.html',
@@ -20,6 +21,7 @@ export class MisPedidos {
   protected pedidos = signal<Pedido[]>([]);
   protected cargando = signal(true);
   protected error = signal('');
+  protected qrAbierto = signal<number | null>(null);   // id del pedido con el QR visible
 
   constructor() {
     this.pedidoService.misPedidos().subscribe({
