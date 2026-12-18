@@ -64,6 +64,7 @@ export interface Perfil {
   telefono: string;
   direccion: string;
   rol: 'cliente' | 'admin';
+  creado_en?: string;
 }
 
 export type EstadoPedido = 'pendiente' | 'enviado' | 'entregado' | 'cancelado';

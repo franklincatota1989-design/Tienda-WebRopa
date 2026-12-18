@@ -10,12 +10,13 @@
         <li>
           <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
         </li>
-                @if (auth.esAdmin()) {
-          <li><a routerLink="/admin" routerLinkActive="activo">Panel</a></li>
-        } @else if (auth.esCliente()) {
+        @if (auth.esAdmin()) {
+        <li><a routerLink="/admin" routerLinkActive="activo">Panel</a></li>
+                } @else if (auth.esCliente()) {
           <li><a routerLink="/mis-pedidos" routerLinkActive="activo">Mis pedidos</a></li>
+          <li><a routerLink="/mi-cuenta" routerLinkActive="activo">Mi cuenta</a></li>
         } @else {
-          <li><a routerLink="/ingresar" routerLinkActive="activo">Ingresar</a></li>
+        <li><a routerLink="/mi-cuenta" routerLinkActive="activo">Mi cuenta</a></li>
         }
         <li>
           <a routerLink="/carrito" routerLinkActive="activo" class="enlace-carrito">

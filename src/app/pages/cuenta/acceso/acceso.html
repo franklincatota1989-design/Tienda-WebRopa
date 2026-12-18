@@ -36,6 +36,7 @@
             <p class="error-campo">Escribe tu clave.</p>
           }
         </div>
+        <p class="olvide"><a routerLink="/recuperar">¿Olvidaste tu clave?</a></p>
         <button type="submit" class="btn btn-primario ancho" [disabled]="enviando()">
           {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
         </button>

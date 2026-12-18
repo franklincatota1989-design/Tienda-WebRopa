@@ -1,0 +1,40 @@
+<div class="contenedor">
+  <section class="tarjeta caja" aria-labelledby="titulo-restablecer">
+    <h1 id="titulo-restablecer">Crea tu clave nueva</h1>
+
+    @if (listo()) {
+      <p class="alerta alerta-exito" role="status">{{ listo() }}</p>
+      <a routerLink="/ingresar" class="btn btn-primario ancho">Ingresar</a>
+    } @else if (!codigo()) {
+      <p class="alerta alerta-error" role="alert">El enlace no es válido.</p>
+      <a routerLink="/recuperar" class="btn btn-primario ancho">Pedir un enlace nuevo</a>
+    } @else {
+      @if (error()) {
+        <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+        <p class="cambio"><a routerLink="/recuperar">Pedir un enlace nuevo</a></p>
+      }
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <div class="campo">
+          <label for="res-nueva">Clave nueva</label>
+          <input id="res-nueva" type="password" formControlName="nueva" autocomplete="new-password"
+                 [attr.aria-invalid]="form.controls.nueva.invalid && form.controls.nueva.touched">
+          <span class="ayuda">Mínimo 8 caracteres.</span>
+          @if (form.controls.nueva.invalid && form.controls.nueva.touched) {
+            <p class="error-campo">La clave debe tener al menos 8 caracteres.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="res-repetir">Repite la clave nueva</label>
+          <input id="res-repetir" type="password" formControlName="repetir" autocomplete="new-password"
+                 [attr.aria-invalid]="form.hasError('distintas') && form.controls.repetir.touched">
+          @if (form.hasError('distintas') && form.controls.repetir.touched) {
+            <p class="error-campo">Las claves no coinciden.</p>
+          }
+        </div>
+        <button type="submit" class="btn btn-primario ancho" [disabled]="enviando()">
+          {{ enviando() ? 'Guardando…' : 'Guardar clave nueva' }}
+        </button>
+      </form>
+    }
+  </section>
+</div>

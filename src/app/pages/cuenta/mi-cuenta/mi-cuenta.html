@@ -1,0 +1,111 @@
+<div class="contenedor">
+  <header class="cabecera">
+    <div>
+      <h1>Mi cuenta</h1>
+      <p class="sub">Hola, {{ auth.nombre() }}</p>
+    </div>
+    <div class="acciones">
+      <a routerLink="/mis-pedidos" class="btn btn-secundario">Ver mis pedidos</a>
+      <button type="button" class="btn btn-secundario" (click)="salir()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alerta alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="rejilla">
+    <!-- ── Mis datos ── -->
+    <section class="tarjeta bloque" aria-labelledby="titulo-datos">
+      <h2 id="titulo-datos">Mis datos</h2>
+      @if (mensajeDatos()) { <p class="alerta alerta-exito" role="status">{{ mensajeDatos() }}</p> }
+
+      @if (!editando()) {
+        @if (perfil(); as p) {
+          <dl class="datos">
+            <div><dt>Nombre</dt><dd>{{ p.nombre }}</dd></div>
+            <div><dt>Correo</dt><dd>{{ p.email }}</dd></div>
+            <div><dt>Celular</dt><dd>{{ p.telefono || '—' }}</dd></div>
+            <div><dt>Dirección</dt><dd>{{ p.direccion || '—' }}</dd></div>
+            @if (p.creado_en) {
+              <div><dt>Cliente desde</dt><dd>{{ p.creado_en | date: 'dd/MM/yyyy' }}</dd></div>
+            }
+          </dl>
+          <button type="button" class="btn btn-secundario" (click)="editar()">Editar mis datos</button>
+        } @else {
+          <p>Cargando…</p>
+        }
+      } @else {
+        <form [formGroup]="formDatos" (ngSubmit)="guardarDatos()" novalidate>
+          @if (errorDatos()) { <p class="alerta alerta-error" role="alert">{{ errorDatos() }}</p> }
+          <div class="campo">
+            <label for="cta-nombre">Nombre completo</label>
+            <input id="cta-nombre" formControlName="nombre" autocomplete="name" [attr.aria-invalid]="invalido('datos', 'nombre')">
+            @if (invalido('datos', 'nombre')) { <p class="error-campo">Mínimo 3 letras.</p> }
+          </div>
+          <div class="campo">
+            <label for="cta-telefono">Celular</label>
+            <input id="cta-telefono" type="tel" inputmode="numeric" maxlength="10" formControlName="telefono"
+                   autocomplete="tel" [attr.aria-invalid]="invalido('datos', 'telefono')">
+            @if (invalido('datos', 'telefono')) { <p class="error-campo">10 dígitos, empezando con 0.</p> }
+          </div>
+          <div class="campo">
+            <label for="cta-direccion">Dirección de entrega</label>
+            <textarea id="cta-direccion" formControlName="direccion" autocomplete="street-address"
+                      [attr.aria-invalid]="invalido('datos', 'direccion')"></textarea>
+            @if (invalido('datos', 'direccion')) { <p class="error-campo">Mínimo 5 caracteres.</p> }
+          </div>
+          <p class="ayuda">El correo no se puede cambiar.</p>
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+              {{ guardando() ? 'Guardando…' : 'Guardar' }}
+            </button>
+            <button type="button" class="btn btn-secundario" (click)="editando.set(false)">Cancelar</button>
+          </div>
+        </form>
+      }
+    </section>
+
+    <!-- ── Seguridad ── -->
+    <section class="tarjeta bloque" aria-labelledby="titulo-clave">
+      <h2 id="titulo-clave">Seguridad</h2>
+      @if (mensajeClave()) { <p class="alerta alerta-exito" role="status">{{ mensajeClave() }}</p> }
+
+      @if (!cambiandoClave()) {
+        <p class="sub">Cambia tu clave cuando quieras.</p>
+        <button type="button" class="btn btn-secundario" (click)="abrirClave()">Cambiar clave</button>
+      } @else {
+        <form [formGroup]="formClave" (ngSubmit)="guardarClave()" novalidate>
+          @if (errorClave()) { <p class="alerta alerta-error" role="alert">{{ errorClave() }}</p> }
+          <div class="campo">
+            <label for="clave-actual">Clave actual</label>
+            <input id="clave-actual" type="password" formControlName="actual" autocomplete="current-password"
+                   [attr.aria-invalid]="invalido('clave', 'actual')">
+            @if (invalido('clave', 'actual')) { <p class="error-campo">Escribe tu clave actual.</p> }
+          </div>
+          <div class="campo">
+            <label for="clave-nueva">Clave nueva</label>
+            <input id="clave-nueva" type="password" formControlName="nueva" autocomplete="new-password"
+                   [attr.aria-invalid]="invalido('clave', 'nueva')">
+            @if (invalido('clave', 'nueva')) { <p class="error-campo">Mínimo 8 caracteres.</p> }
+          </div>
+          <div class="campo">
+            <label for="clave-repetir">Repite la clave nueva</label>
+            <input id="clave-repetir" type="password" formControlName="repetir" autocomplete="new-password"
+                   [attr.aria-invalid]="formClave.hasError('distintas') && formClave.get('repetir')?.touched">
+            @if (formClave.hasError('distintas') && formClave.get('repetir')?.touched) {
+              <p class="error-campo">Las claves no coinciden.</p>
+            }
+          </div>
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+              {{ guardando() ? 'Guardando…' : 'Cambiar clave' }}
+            </button>
+            <button type="button" class="btn btn-secundario" (click)="cambiandoClave.set(false)">Cancelar</button>
+          </div>
+        </form>
+      }
+    </section>
+  </div>
+
+</div>

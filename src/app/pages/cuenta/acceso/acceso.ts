@@ -1,13 +1,13 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { RespuestaLogin } from '../../../models/tienda.models';
 import { mensajeError } from '../../../models/mensaje-error';
 
 // Una sola página con dos pestañas: "Ingresar" y "Crear cuenta"
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-acceso',
   styleUrl: './acceso.css',
   templateUrl: './acceso.html',

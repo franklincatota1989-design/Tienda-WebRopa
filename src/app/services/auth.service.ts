@@ -48,13 +48,40 @@ export class AuthService {
     return this.http.get<Perfil>(`${this.url}/perfil`);
   }
 
+  // Mi cuenta: editar datos y cambiar la clave
+  actualizarPerfil(datos: Pick<Perfil, 'nombre' | 'telefono' | 'direccion'>): Observable<Perfil> {
+    return this.http.put<Perfil>(`${this.url}/perfil`, datos).pipe(
+      // El saludo del encabezado usa el nombre guardado en la sesión
+      tap(p => {
+        const s = this.sesion();
+        if (s) this.guardarSesion({ ...s, nombre: p.nombre });
+      }),
+    );
+  }
+
+  cambiarClave(actual: string, nueva: string): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.url}/clave`, { actual, nueva });
+  }
+
+  // Recuperar la clave olvidada (sin sesión)
+  olvideClave(email: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.url}/olvide`, { email });
+  }
+
+  restablecerClave(codigo: string, password: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.url}/restablecer`, { codigo, password });
+  }
+
   logout(): void {
     this.sesion.set(null);
     try { localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ }
   }
 
   private guardar(r: RespuestaLogin): void {
-    const s: Sesion = { token: r.token, nombre: r.usuario.nombre, rol: r.usuario.rol };
+    this.guardarSesion({ token: r.token, nombre: r.usuario.nombre, rol: r.usuario.rol });
+  }
+
+  private guardarSesion(s: Sesion): void {
     this.sesion.set(s);
     try { localStorage.setItem(CLAVE, JSON.stringify(s)); } catch { /* sin almacenamiento */ }
   }

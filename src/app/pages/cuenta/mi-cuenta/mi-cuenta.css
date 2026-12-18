@@ -1,0 +1,11 @@
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.cabecera h1 { margin: 0; }
+.sub { color: var(--tinta-suave); margin: 0 0 1rem; }
+.cabecera .sub { margin: 0; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem; align-items: start; }
+.bloque { padding: 1.5rem; }
+.bloque h2 { margin-top: 0; }
+.datos { display: grid; gap: .75rem; margin: 0 0 1.25rem; }
+.datos dt { font-size: .85rem; color: var(--tinta-suave); }
+.datos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }

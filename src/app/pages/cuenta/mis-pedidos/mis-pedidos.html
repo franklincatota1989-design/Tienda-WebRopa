@@ -4,7 +4,7 @@
       <h1>Mis pedidos</h1>
       <p class="sub">Hola, {{ auth.nombre() }}</p>
     </div>
-    <button type="button" class="btn btn-secundario" (click)="salir()">Cerrar sesión</button>
+    <a routerLink="/mi-cuenta" class="btn btn-secundario">Mi cuenta</a>
   </header>
 
   @if (cargando()) {

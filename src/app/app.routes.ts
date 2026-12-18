@@ -20,11 +20,27 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/cuenta/acceso/acceso').then(m => m.Acceso),
     title: 'Jeymi Store · Ingresar o crear cuenta',
   },
-  {
+    {
+    path: 'mi-cuenta',
+    canActivate: [clienteGuard],
+    loadComponent: () => import('./pages/cuenta/mi-cuenta/mi-cuenta').then(m => m.MiCuenta),
+    title: 'Jeymi Store · Mi cuenta',
+  },
+    {
     path: 'mis-pedidos',
     canActivate: [clienteGuard],
     loadComponent: () => import('./pages/cuenta/mis-pedidos/mis-pedidos').then(m => m.MisPedidos),
     title: 'Jeymi Store · Mis pedidos',
+  },
+  {
+    path: 'recuperar',
+    loadComponent: () => import('./pages/cuenta/recuperar/recuperar').then(m => m.Recuperar),
+    title: 'Jeymi Store · Recuperar clave',
+  },
+  {
+    path: 'restablecer',
+    loadComponent: () => import('./pages/cuenta/restablecer/restablecer').then(m => m.Restablecer),
+    title: 'Jeymi Store · Crear clave nueva',
   },
 
   // Panel de administración (se carga solo cuando se necesita: lazy loading)

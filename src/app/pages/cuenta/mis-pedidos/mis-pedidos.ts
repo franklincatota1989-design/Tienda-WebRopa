@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { PedidoService } from '../../../services/pedido.service';
 import { Pedido } from '../../../models/tienda.models';
@@ -16,7 +16,6 @@ import { mensajeError } from '../../../models/mensaje-error';
 export class MisPedidos {
   protected auth = inject(AuthService);
   private pedidoService = inject(PedidoService);
-  private router = inject(Router);
 
   protected pedidos = signal<Pedido[]>([]);
   protected cargando = signal(true);
@@ -33,10 +32,5 @@ export class MisPedidos {
         this.cargando.set(false);
       },
     });
-  }
-
-  salir(): void {
-    this.auth.logout();
-    this.router.navigate(['/']);
   }
 }
